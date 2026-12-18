@@ -31,7 +31,7 @@ Before doing anything:
 * Verify remote git auth actually works in this environment before relying on it — don't assume from a previous project. If `push`/`pull`/`fetch`/`clone` fail for missing credentials, don't retry with sandboxing disabled expecting a different result — hand the exact command to Fabio to run himself, in his own terminal where he's authenticated.
 * When a task needs a *sequence* of remote git commands (e.g. push, then delete a remote branch, then verify), give Fabio one command at a time, in a plain code block (never inside an AskUserQuestion question body) — and confirm each one ran, and its result, via AskUserQuestion before treating it as done or moving to the next one.
 * Local-only git commands (`commit`, `merge`, `branch`, `checkout`, `log`, `diff`, `status`) are unaffected — run those directly.
-* The `gh`/`glab` CLI is not installed here (checked 2026-12-19). When a PR is needed, build the compare URL by hand: `https://github.com/2087430isash/MAI_System/compare/main...<branch>`.
+* The `gh`/`glab` CLI is not installed here (checked 2026-12-19). When a PR is needed, build the compare URL by hand: `https://github.com/2087430isash/MAI_System/compare/develop...<branch>` (feature PRs target `develop`; see `.claude/GIT_WORKFLOW.md`).
 * Do not add a `Co-Authored-By: Claude` (or any Claude attribution) trailer to commit messages or PR descriptions.
 
 ## Local Runtime Execution

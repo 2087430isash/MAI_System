@@ -1,20 +1,19 @@
 # MAISYS - Git Workflow
 
 ## Branches
-- `main`: Frozen until final, release-ready code. Protected — never commit directly.
-- `<username>/<area>/<slug>`: Individual feature branches, branched off `main`. `area` is the part of the system being touched. Examples:
+- `main`: Frozen until final, release-ready code. Protected — never commit directly, and only merged into on a release (see Release).
+- `develop`: Integration branch. All feature branches merge here first via PR. Represents the current, shared state of development. Also protected — never commit directly.
+- `<username>/<area>/<slug>`: Individual feature branches, branched off `develop`. `area` is the part of the system being touched. Examples:
   - `fabio/db/copy-requests-table`
-  - `fabio/admin/audit-log-filters`
-  - `fabio/auth/passkey-reset`
-  - `fabio/custodian/dispense-flow`
-
-  This repo has no `develop` branch; feature branches merge straight into `main` via PR.
+  - `fabio/backend/auth-api`
+  - `fabio/frontend/custodian-dispense-screen`
+  - `fabio/docs/rebuild-plan`
 
 ## Before Coding
-1. Update your local `main`:
+1. Update your local `develop`:
    ```bash
-   git checkout main
-   git pull origin main
+   git checkout develop
+   git pull origin develop
    ```
 2. Branch off it:
    ```bash
@@ -25,26 +24,26 @@
 - Work only inside your own branch.
 - Commit frequently with descriptive messages (`feat:`, `fix:`, `chore:`, `docs:` prefixes). Never stage `.env` or secrets.
 - No `Co-Authored-By: Claude` trailers on commits.
-- If `main` moves while you're working, merge it into your branch periodically:
+- If `develop` moves while you're working, merge it into your branch periodically:
   ```bash
-  git checkout main
-  git pull origin main
+  git checkout develop
+  git pull origin develop
   git checkout <username>/<area>/<slug>
-  git merge main
+  git merge develop
   ```
 
 ## Before Pushing
 - [ ] Project runs locally (pages load, login works)
-- [ ] Schema changes are reflected in `db_maisys.sql` (or a dedicated `.sql` file)
+- [ ] Schema changes are reflected in the schema `.sql` file(s)
 - [ ] No secrets or `.env` files committed
 - [ ] No unnecessary/generated files committed
 - [ ] `.claude/CHANGELOG.md` updated for this change
 
 ## Pull Request
-Push your branch and open a PR into `main`. `gh`/`glab` aren't installed, so build the compare URL by hand:
+Push your branch and open a PR into `develop`. `gh`/`glab` aren't installed, so build the compare URL by hand:
 
 ```
-https://github.com/2087430isash/MAI_System/compare/main...<username>/<area>/<slug>
+https://github.com/2087430isash/MAI_System/compare/develop...<username>/<area>/<slug>
 ```
 
 PR template:
@@ -62,8 +61,12 @@ Known issues:
 ```
 
 ## Code Review & Merge
-- At least one reviewer approves before merging.
-- Delete the feature branch after merge.
+- At least one reviewer approves before merging into `develop`.
+- Merge with a merge commit (`--no-ff`) so each feature branch stays visible in history.
+- Delete the feature branch (locally and on the remote) after merge.
 
 ## Release
-- `main` only moves when the team agrees the current state is release-ready — not on every merge.
+- `main` only moves when the team agrees `develop` is release-ready — not on every merge. Release by opening a PR from `develop` into `main`:
+  ```
+  https://github.com/2087430isash/MAI_System/compare/main...develop
+  ```

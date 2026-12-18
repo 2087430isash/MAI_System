@@ -54,3 +54,13 @@ Format for each entry — newest entries at the bottom:
 ### 2. File: `.claude/CLAUDE.md`
 * **Changes to Functions/Classes/Structures:**
   * Updated: "Repository Layout" lists `planning/` and asks Claude to read it before working on `frontend/` or `backend/`.
+
+## [2026-12-19] - Introduce `develop` integration branch
+
+### 1. File: `.claude/GIT_WORKFLOW.md`
+* **Changes to Functions/Classes/Structures:**
+  * Updated: branch model is now `main` (release only) → `develop` (integration, protected) → `<username>/<area>/<slug>` feature branches cut from `develop`. "Before Coding", "During Development" and "Pull Request" steps now use `develop`; feature PRs target `develop`; merges use `--no-ff`; release is a `develop` → `main` PR.
+
+### 2. File: `.claude/CLAUDE.md`
+* **Changes to Functions/Classes/Structures:**
+  * Updated: hand-built compare URL in "Git Command Execution" now targets `develop`.
