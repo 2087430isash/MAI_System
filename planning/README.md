@@ -21,6 +21,6 @@ Create a folder the first time you need it.
 - Markdown (`.md`) files, lowercase-with-dashes names.
 - Discussion notes start with the date (`YYYY-MM-DD-topic.md`). Decisions are numbered (`001-`, `002-`, …).
 - Put the status at the top of a plan: **Draft**, **Under discussion**, **Agreed**, or **Superseded by …**.
-- A decision is **Agreed** only when both Fabio and Lawrence have signed off, which happens through
-  review of the PR that adds it.
+- A decision is **Agreed** only when both Fabio and Lawrence have said yes, and the file carries the
+  line `Agreed by: Fabio, Lawrence (YYYY-MM-DD)`. Add the line only after both have agreed.
 - Don't delete superseded plans. Mark them superseded, so the history of *why* stays.

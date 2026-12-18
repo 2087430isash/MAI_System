@@ -48,6 +48,8 @@ You'll see these behaviours every time, and they're on purpose:
 4. **It doesn't invent features.** For the rebuild, what exists is what's in `legacy/` plus what's
    agreed in `planning/`.
 5. **It explains Git steps to you** before asking you to run them (`CLAUDE.md` tells it you're new).
+6. **It starts a new branch for every new feature** (unless you tell it not to), and it won't merge
+   into `develop` until you confirm Fabio said OK. We don't use pull requests, so it won't open one.
 
 ## 4. Install on Windows
 
@@ -124,7 +126,8 @@ Don't turn on any "bypass permissions" setting. We deliberately don't use it in 
 - Don't paste passwords, API keys or the team's DB password into the chat.
 - Don't let it commit `legacy/config/db_con.php` with your local change, or any `.env` file.
 - Don't accept a change you don't understand. Ask first.
-- Don't use it to skip review. Its work still goes through a PR that Fabio reviews.
+- Don't use it to skip the look-before-merge step. Its work still goes on its own branch, Fabio looks
+  at it, and you merge only after his OK.
 
 ## 9. Handy commands inside Claude Code
 

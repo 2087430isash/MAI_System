@@ -1,6 +1,6 @@
 # Start Here — Onboarding for MAISYS
 
-Welcome, Lawrence. This folder gets you from zero to your first pull request.
+Welcome, Lawrence. This folder gets you from zero to your first merged change.
 
 You'll learn two tools:
 
@@ -18,7 +18,7 @@ Read them in this order. Each guide explains **how the thing works first**, then
 Then skim these, which describe the project itself:
 
 - [../PROJECT_CONTEXT.md](../PROJECT_CONTEXT.md): what MAISYS is, its roles, and how the old system works.
-- [../TEAM.md](../TEAM.md) and [../TEAM_RESPONSIBILITIES.md](../TEAM_RESPONSIBILITIES.md): who does what and how reviews work.
+- [../TEAM.md](../TEAM.md) and [../TEAM_RESPONSIBILITIES.md](../TEAM_RESPONSIBILITIES.md): who does what and how changes get merged.
 - [../GIT_WORKFLOW.md](../GIT_WORKFLOW.md): the short, official version of our Git rules.
 
 ---
@@ -34,7 +34,7 @@ Work through these once. Each step is explained in the guides above.
 - [ ] **Install XAMPP** from https://www.apachefriends.org. This is only needed to run the old system (`legacy/`) on your PC.
 - [ ] **Clone the project** into `C:\xampp\htdocs\MAI_System`. See [GIT_BASICS.md → Getting the project](GIT_BASICS.md#6-getting-the-project-onto-your-pc).
 - [ ] **Install Claude Code** and sign in. See [CLAUDE_CODE_BASICS.md → Install](CLAUDE_CODE_BASICS.md#4-install-on-windows).
-- [ ] **Make your first practice pull request.** See [GIT_BASICS.md → Your first PR](GIT_BASICS.md#9-your-first-pull-request-practice).
+- [ ] **Do your first practice merge.** See [GIT_BASICS.md → Your first merge](GIT_BASICS.md#9-your-first-merge-practice).
 
 ## Running the legacy system (optional, but useful)
 

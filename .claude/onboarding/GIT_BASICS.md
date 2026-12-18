@@ -28,7 +28,7 @@ combine their work safely.
 | **Clone** | Downloading the repo from GitHub to your PC, once. |
 | **Push** | Sending your new commits from your PC up to GitHub. |
 | **Pull** | Bringing other people's new commits down from GitHub to your PC. |
-| **Pull Request (PR)** | A request on GitHub that says "please review my branch and merge it in." This is where the other developer checks your work. |
+| **Diff** | The exact lines that differ between two versions: added lines in green, removed in red. It's how you and Fabio look at each other's work. |
 | **Conflict** | When two branches changed the *same lines* of the same file, Git can't decide which to keep, so it asks you. |
 
 ## 3. The three places your changes live
@@ -58,10 +58,14 @@ lawrence/frontend/…  ●──●──●─────●   \           /  
 
 - **`main`**: the finished, release-ready version. Nobody works on it directly.
 - **`develop`**: where everyone's finished work comes together. Nobody commits to it directly either.
-  Work arrives only through reviewed pull requests.
+  Work only arrives by **merging** a finished feature branch into it.
 - **Your branch**, named `lawrence/<area>/<short-description>` (e.g. `lawrence/frontend/login-screen`):
-  where you actually work. Create it from `develop`, then open a PR back into `develop` when you're done.
-  Fabio reviews it, it gets merged, and the branch is deleted.
+  where you actually work. **Every new feature gets its own new branch**, created from `develop`.
+  When you're done, push the branch, Fabio looks at it, and once he says OK you merge it into
+  `develop` yourself and push. Then the branch is deleted.
+
+We **don't use pull requests** (GitHub's "please merge this" button). The look-then-merge step above
+does the same job, so you won't need GitHub's PR screens.
 
 Why bother? Your half-finished work never breaks the shared version, and every change gets a second
 pair of eyes.
@@ -122,6 +126,10 @@ git checkout -b lawrence/frontend/login-screen
 ```
 `-b` means "create a new branch and switch to it." Your branch starts as an exact copy of `develop`.
 
+**One feature, one new branch.** When you start something new, come back to step a and make a fresh
+branch, even if your last branch isn't merged yet. Don't pile a second feature onto it. Small,
+separate branches are easier to look at and easier to undo.
+
 ### c. Work, then check what changed
 Edit files in VS Code as usual. Then:
 ```bash
@@ -158,48 +166,58 @@ git push -u origin lawrence/frontend/login-screen
 git push
 ```
 
-### f. Open a pull request
-Open this link in your browser (put your branch name at the end):
-```
-https://github.com/2087430isash/MAI_System/compare/develop...lawrence/frontend/login-screen
-```
-Check that it says **base: develop ← compare: your-branch**, then click **Create pull request**. Fill it in:
-```
-Title: Add login screen layout
+### f. Ask Fabio to look
+Tell Fabio your branch is pushed and give him its name. He'll read the changes and either say **OK** or
+ask for fixes. If he asks for changes, make them on the **same branch**, then commit and `git push` again.
+**Don't merge until he says OK.**
 
-Completed:
-- ...
-
-Tested:
-- ...
-
-Known issues:
-- ...
-```
-
-### g. Review and merge
-Fabio reviews it. If he asks for changes, make them on the **same branch**, then commit and push again.
-The PR updates by itself. Once he approves, it's merged into `develop`.
-
-### h. Clean up
+### g. Merge into `develop` and push
+Once you have the OK, you do the merge yourself:
 ```bash
 git checkout develop
 git pull origin develop
-git branch -d lawrence/frontend/login-screen
+git merge --no-ff --no-edit lawrence/frontend/login-screen
+git push origin develop
 ```
-This brings the merged work down and deletes your old branch locally. `-d` refuses if the branch isn't
-merged, so it's safe. Then start the loop again for the next task.
+- `git pull` first, so you merge into the *latest* `develop`, not an old copy.
+- `git merge --no-ff --no-edit` brings your branch's commits into `develop`. `--no-ff` adds a "merge
+  commit" so the history shows these commits came from one branch. `--no-edit` accepts Git's default
+  merge message instead of opening an editor.
+- `git push origin develop` shares the merged result. Now Fabio has it when he pulls.
+- If the merge says **CONFLICT**, see [When things go wrong](#10-when-things-go-wrong).
 
-## 8. Reviewing Fabio's pull requests
+### h. Clean up
+```bash
+git branch -d lawrence/frontend/login-screen
+git push origin --delete lawrence/frontend/login-screen
+```
+The first deletes the branch on your PC. `-d` refuses if it isn't merged, so it's safe. The second
+deletes it on GitHub. Then start the loop again at step a for the next feature.
 
-You're the reviewer for his work, just as he is for yours. On the PR page on GitHub:
-1. Open **Files changed**. Green lines were added and red lines were removed.
-2. Click a line's **+** to leave a question or comment. "I don't understand this part" is a good review comment.
-3. When you're satisfied, click **Review changes → Approve**.
+## 8. Looking at Fabio's branches
 
-You don't need to be an expert to review. Reading other people's code is one of the fastest ways to learn.
+You check his work, just as he checks yours. When he tells you a branch is ready, you have two ways to see it.
 
-## 9. Your first pull request (practice)
+**In the browser.** Open this (with his branch name at the end):
+```
+https://github.com/2087430isash/MAI_System/compare/develop...fabio/db/some-branch
+```
+It shows every changed file, green for added lines and red for removed. **Just read it.** Don't click
+"Create pull request".
+
+**In the terminal:**
+```bash
+git fetch origin
+git diff develop...origin/fabio/db/some-branch
+```
+`git fetch` downloads his branch without changing your files. `git diff` prints the changes (press
+`q` to quit).
+
+Then tell him **OK**, or ask about anything unclear. "I don't understand this part" is a perfectly
+good comment. You don't need to be an expert, and reading other people's code is one of the fastest
+ways to learn.
+
+## 9. Your first merge (practice)
 
 Do this once to practise the whole loop on something harmless:
 
@@ -210,7 +228,10 @@ Do this once to practise the whole loop on something harmless:
 4. `git status`, then `git add planning/discussions/2026-12-xx-lawrence-hello.md`
 5. `git commit -m "docs: add Lawrence's first planning note"`
 6. `git push -u origin lawrence/docs/hello`
-7. Open the compare link, create the PR, and tell Fabio.
+7. Tell Fabio the branch `lawrence/docs/hello` is pushed, and wait for his OK.
+8. Merge and push: `git checkout develop`, `git pull origin develop`,
+   `git merge --no-ff --no-edit lawrence/docs/hello`, `git push origin develop`.
+9. Clean up: `git branch -d lawrence/docs/hello` and `git push origin --delete lawrence/docs/hello`.
 
 ## 10. When things go wrong
 
@@ -219,7 +240,7 @@ Do this once to practise the whole loop on something harmless:
 | "I edited a file and want to throw away my changes" | `git restore <file>`. ⚠️ The changes are gone for good. |
 | "I staged a file by mistake" | `git restore --staged <file>`. This unstages it and keeps your edits. |
 | "I'm on the wrong branch but haven't committed" | `git checkout -b <new-branch-name>`. Your edits move with you. |
-| `git pull` or a merge says **CONFLICT** | Don't panic. Open the file in VS Code; it highlights the clashing parts with *Accept Current / Accept Incoming / Accept Both*. Pick the right version, save, then `git add <file>` and `git commit`. If unsure, stop and ask. |
+| `git pull` or a merge says **CONFLICT** | Don't panic. Open the file in VS Code; it highlights the clashing parts with *Accept Current / Accept Incoming / Accept Both*. Pick the right version, save, then `git add <file>` and `git commit`. If unsure, `git merge --abort` puts everything back the way it was before the merge. Then ask. |
 | `git push` is **rejected** | Someone pushed to your branch first. Run `git pull`, then `git push`. |
 | Anything else | Run `git status`, copy the output, and ask Fabio or Claude. Don't guess. |
 
@@ -238,6 +259,9 @@ git add <file>                     # stage a file
 git commit -m "feat: ..."          # save a snapshot
 git push -u origin <branch>        # first push of a branch
 git push                           # later pushes
+git merge --no-ff --no-edit <branch>     # (on develop, after the OK) merge a branch in
+git branch -d <branch>             # delete a merged branch on your PC
+git push origin --delete <branch>  # delete it on GitHub
 git log --oneline -10              # last 10 commits
 git branch -a                      # list all branches
 ```

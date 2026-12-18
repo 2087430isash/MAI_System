@@ -21,9 +21,10 @@ framework, database engine, folder structure) are agreed by **both** and written
 code in `frontend/` or `backend/` depends on them.
 
 ## Review and Merging Workflow
-- All changes go through a pull request into `develop`, and the **other** developer reviews and approves
-  before it's merged. Nobody merges their own PR without a review.
-- Any database structure change (tables, columns, keys, triggers, views) must be proposed to **Fabio**,
+- **No pull requests.** The author pushes their feature branch, and the **other** developer looks at it
+  (on GitHub's compare view or with `git diff`) and says OK. Only then does the author merge it into
+  `develop` locally and push `develop`. See [GIT_WORKFLOW.md](GIT_WORKFLOW.md).
+- Any database structure change (tables, columns, keys, triggers, views) must be OK'd by **Fabio**,
   even when Lawrence drafts it.
 - `main` only receives merges from `develop` at a release point (see [GIT_WORKFLOW.md](GIT_WORKFLOW.md)'s
   Release section) — it stays frozen otherwise.

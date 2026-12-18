@@ -20,8 +20,8 @@ Two core developers use Claude Code in this repository: **Fabio Tugonon** (backe
 1. Read this file (`CLAUDE.md`).
 2. Read in this order:
    1. [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) — what MAISYS is and what the legacy system does.
-   2. [TEAM.md](TEAM.md) and [TEAM_RESPONSIBILITIES.md](TEAM_RESPONSIBILITIES.md) — who does what, review rules.
-   3. [GIT_WORKFLOW.md](GIT_WORKFLOW.md) — branches, PRs, release.
+   2. [TEAM.md](TEAM.md) and [TEAM_RESPONSIBILITIES.md](TEAM_RESPONSIBILITIES.md) — who does what, merge rules.
+   3. [GIT_WORKFLOW.md](GIT_WORKFLOW.md) — branches, sharing a branch for a look, local merge, release.
    4. [CHANGELOG.md](CHANGELOG.md) — what has changed so far.
 3. Read everything in [planning/](../planning/) that relates to the task — plans and discussions live there.
 4. When behaviour is unclear, check how [legacy/](../legacy/) does it before assuming.
@@ -58,8 +58,9 @@ Two core developers use Claude Code in this repository: **Fabio Tugonon** (backe
 * Verify remote git auth actually works in this environment before relying on it — don't assume from a previous session or another developer's machine. If `push`/`pull`/`fetch`/`clone` fail for missing credentials, don't retry with sandboxing disabled expecting a different result — hand the exact command to the developer to run themselves, in their own terminal where they're authenticated.
 * When a task needs a *sequence* of remote git commands (e.g. push, then delete a remote branch, then verify), give the developer one command at a time, in a plain code block (never inside an AskUserQuestion question body) — and confirm each one ran, and its result, via AskUserQuestion before treating it as done or moving to the next one.
 * Local-only git commands (`commit`, `merge`, `branch`, `checkout`, `log`, `diff`, `status`) are unaffected — run those directly.
-* Check whether the `gh`/`glab` CLI is installed on *this* machine before using it (it wasn't on Fabio's, checked 2026-12-19). If it isn't, build the compare URL by hand: `https://github.com/2087430isash/MAI_System/compare/develop...<branch>` (feature PRs target `develop`; see [GIT_WORKFLOW.md](GIT_WORKFLOW.md)).
-* Do not add a `Co-Authored-By: Claude` (or any Claude attribution) trailer to commit messages or PR descriptions.
+* **Every new feature gets a new branch**, cut from an up-to-date `develop` and named `<username>/<area>/<slug>` — unless the developer says otherwise for that task. Don't add a new feature onto an existing branch that's for something else, and never commit it straight to `develop` or `main`. If you're unsure whether the task is a new feature or a follow-up on the current branch, ask.
+* **No pull requests.** Don't open one, suggest one, or use `gh pr`. Feature branches are pushed for the other developer to look at, then merged into `develop` locally with `--no-ff` and `develop` is pushed — see [GIT_WORKFLOW.md](GIT_WORKFLOW.md). Don't merge a branch into `develop` until the developer confirms the other developer said OK.
+* Do not add a `Co-Authored-By: Claude` (or any Claude attribution) trailer to commit messages.
 
 ## Local Runtime Execution
 * Do not start, stop, or reconfigure the local web/PHP server (XAMPP/Apache/LAMP, `php -S`, etc.), and do not run PHP scripts (e.g. `pass_hash.php`) or any dependency installs via tool calls — this is the developer's own machine.

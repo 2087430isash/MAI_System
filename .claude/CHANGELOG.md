@@ -92,3 +92,28 @@ Format for each entry — newest entries at the bottom:
 ### 6. File: `.claude/GIT_WORKFLOW.md`
 * **Changes to Functions/Classes/Structures:**
   * Updated: `lawrence/*` branch examples, link to onboarding, review rule (other developer approves; DB changes to Fabio), "One-time GitHub Setup" checklist for Fabio (collaborator, default branch, branch protection).
+
+## [2026-12-19] - Remove pull requests from the workflow; new branch per feature
+
+### 1. File: `.claude/GIT_WORKFLOW.md`
+* **Changes to Functions/Classes/Structures:**
+  * Removed: "Pull Request" section, PR template, "Code Review & Merge", PR-based release, and "require one approving review" branch protection.
+  * Added: "Share the Branch for a Look" (push the branch; the other developer reads it on GitHub's compare view or with `git diff`, without creating a PR; merge only after their OK), "Merge into `develop`" (`git merge --no-ff` locally, then `git push origin develop`), "Clean Up" (delete branch locally and on GitHub), local `develop` → `main` release. Branch protection is now optional and limited to blocking force pushes and deletion.
+
+### 2. File: `.claude/CLAUDE.md`
+* **Changes to Functions/Classes/Structures:**
+  * Added: every new feature gets a new branch off up-to-date `develop` unless the developer says otherwise; ask if unsure whether a task is a new feature.
+  * Added: no pull requests — don't open/suggest one or use `gh pr`; don't merge into `develop` until the developer confirms the other developer's OK.
+  * Removed: compare-URL PR rule; "PR descriptions" from the no-co-author rule; "PRs" from the reading list.
+
+### 3. File: `.claude/TEAM_RESPONSIBILITIES.md`
+* **Changes to Functions/Classes/Structures:**
+  * Updated: "Review and Merging Workflow" — no PRs; the other developer looks at the pushed branch and says OK; the author merges locally and pushes `develop`; schema changes need Fabio's OK.
+
+### 4. Files: `.claude/onboarding/GIT_BASICS.md`, `README.md`, `CLAUDE_CODE_BASICS.md`
+* **Changes to Functions/Classes/Structures:**
+  * Updated: PR glossary entry replaced with "Diff"; branch section and daily routine steps f–h now "ask Fabio to look → merge with `--no-ff --no-edit` and push → delete branch locally and on GitHub"; "Reviewing Fabio's pull requests" became "Looking at Fabio's branches"; practice PR became a practice merge; added "one feature, one new branch"; `git merge --abort` in the recovery table; merge/delete commands in the cheat sheet. README and Claude Code guide wording updated to match.
+
+### 5. File: `planning/README.md`
+* **Changes to Functions/Classes/Structures:**
+  * Updated: a decision is Agreed when both have said yes and the file carries `Agreed by: Fabio, Lawrence (YYYY-MM-DD)` (was: via PR review).
