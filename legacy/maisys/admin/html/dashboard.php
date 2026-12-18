@@ -1,7 +1,7 @@
 <?php
 session_start();
-if (!isset($_SESSION['user_id'])) { $_SESSION['login_required']=true; header("Location:/MAI_System/maisys/index.php"); exit; }
-if (!in_array($_SESSION['position'] ?? '', ['Administrator', 'Moderator', 'Conductor'], true)) { header("Location:/MAI_System/maisys/index.php"); exit; }
+if (!isset($_SESSION['user_id'])) { $_SESSION['login_required']=true; header("Location:/MAI_System/legacy/maisys/index.php"); exit; }
+if (!in_array($_SESSION['position'] ?? '', ['Administrator', 'Moderator', 'Conductor'], true)) { header("Location:/MAI_System/legacy/maisys/index.php"); exit; }
 require_once '../../../config/db_con.php';
 $count = fn($sql)=> (int)$conn->query($sql)->fetch_row()[0];
 $counts=[
@@ -19,11 +19,11 @@ $recent=$conn->query("SELECT a.audit_id,a.table_name,a.action,a.changed_at,u.ful
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title> Dashboard | MUSIKArch </title>
-  <link rel="icon" href="/MAI_System/assets/images/maisys-logo.png" type="image/x-icon">
+  <link rel="icon" href="/MAI_System/legacy/assets/images/maisys-logo.png" type="image/x-icon">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="/MAI_System/assets/stylesheets/sidebar.css">
-  <link rel="stylesheet" href="/MAI_System/assets/stylesheets/dashboard.css">
+  <link rel="stylesheet" href="/MAI_System/legacy/assets/stylesheets/sidebar.css">
+  <link rel="stylesheet" href="/MAI_System/legacy/assets/stylesheets/dashboard.css">
 </head>
 <body>
 
@@ -67,9 +67,9 @@ $recent=$conn->query("SELECT a.audit_id,a.table_name,a.action,a.changed_at,u.ful
     </div>
   </main>
 
-  <script src="/MAI_System/maisys/sidebar.js"></script>
+  <script src="/MAI_System/legacy/maisys/sidebar.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="/MAI_System/maisys/toast.js?v=1"></script>
+  <script src="/MAI_System/legacy/maisys/toast.js?v=1"></script>
   <script>
     <?php if ($auto_open_modal): ?>
     document.addEventListener('DOMContentLoaded', function() {
