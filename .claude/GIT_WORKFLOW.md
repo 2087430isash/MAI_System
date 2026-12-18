@@ -3,11 +3,15 @@
 ## Branches
 - `main`: Frozen until final, release-ready code. Protected — never commit directly, and only merged into on a release (see Release).
 - `develop`: Integration branch. All feature branches merge here first via PR. Represents the current, shared state of development. Also protected — never commit directly.
-- `<username>/<area>/<slug>`: Individual feature branches, branched off `develop`. `area` is the part of the system being touched. Examples:
+- `<username>/<area>/<slug>`: Individual feature branches, branched off `develop`. `area` is the part of the system being touched. The prefix is the owner's, per [TEAM_RESPONSIBILITIES.md](TEAM_RESPONSIBILITIES.md). Examples:
   - `fabio/db/copy-requests-table`
   - `fabio/backend/auth-api`
-  - `fabio/frontend/custodian-dispense-screen`
   - `fabio/docs/rebuild-plan`
+  - `lawrence/frontend/custodian-dispense-screen`
+  - `lawrence/backend/catalog-endpoints`
+  - `lawrence/docs/stack-discussion`
+
+New to Git? Read [onboarding/GIT_BASICS.md](onboarding/GIT_BASICS.md) first. It explains every step below.
 
 ## Before Coding
 1. Update your local `develop`:
@@ -61,9 +65,16 @@ Known issues:
 ```
 
 ## Code Review & Merge
-- At least one reviewer approves before merging into `develop`.
+- The **other** developer reviews and approves before merging into `develop`. Nobody merges their own PR unreviewed.
+- Any database structure change must be proposed to Fabio (see [TEAM_RESPONSIBILITIES.md](TEAM_RESPONSIBILITIES.md)).
 - Merge with a merge commit (`--no-ff`) so each feature branch stays visible in history.
 - Delete the feature branch (locally and on the remote) after merge.
+
+## One-time GitHub Setup (Fabio)
+These are GitHub settings, not git commands:
+- Add Lawrence as a collaborator (Settings → Collaborators).
+- Set the default branch to `develop` (Settings → Branches).
+- Add branch protection for `main` and `develop`: block direct pushes, require one approving review.
 
 ## Release
 - `main` only moves when the team agrees `develop` is release-ready — not on every merge. Release by opening a PR from `develop` into `main`:

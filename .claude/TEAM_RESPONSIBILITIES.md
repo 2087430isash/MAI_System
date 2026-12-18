@@ -1,0 +1,29 @@
+# MAISYS - Team Responsibilities
+
+Set up with [CLAUDE.md](CLAUDE.md) and [TEAM.md](TEAM.md) on **2026-12-19**.
+
+## Roles & Areas of Ownership
+
+### Core developers — equal owners of the whole system
+Fabio and Lawrence are the two who write code here. The areas below are **focus areas, not
+boundaries**; either works anywhere in the codebase.
+
+* **Fabio Tugonon (Core Developer — Backend & Database):** database schema, triggers, views and data
+  rules; migration of legacy data; backend logic over the database; backup and recovery; GitHub repo admin.
+  * Example branches: `fabio/db/*`, `fabio/backend/*`, `fabio/docs/*`
+* **Lawrence Go (Core Developer — Frontend & Backend):** frontend screens and interaction for every
+  role; backend endpoints the frontend needs.
+  * Example branches: `lawrence/frontend/*`, `lawrence/backend/*`, `lawrence/docs/*`
+
+### Planning (`planning/`)
+Both developers write plans and discussion notes in `planning/`. Architecture decisions (stack,
+framework, database engine, folder structure) are agreed by **both** and written down there before
+code in `frontend/` or `backend/` depends on them.
+
+## Review and Merging Workflow
+- All changes go through a pull request into `develop`, and the **other** developer reviews and approves
+  before it's merged. Nobody merges their own PR without a review.
+- Any database structure change (tables, columns, keys, triggers, views) must be proposed to **Fabio**,
+  even when Lawrence drafts it.
+- `main` only receives merges from `develop` at a release point (see [GIT_WORKFLOW.md](GIT_WORKFLOW.md)'s
+  Release section) — it stays frozen otherwise.

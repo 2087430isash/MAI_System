@@ -64,3 +64,31 @@ Format for each entry — newest entries at the bottom:
 ### 2. File: `.claude/CLAUDE.md`
 * **Changes to Functions/Classes/Structures:**
   * Updated: hand-built compare URL in "Git Command Execution" now targets `develop`.
+
+## [2026-12-19] - Team, project context, and onboarding for Lawrence
+
+### 1. File: `.claude/CLAUDE.md`
+* **Changes to Functions/Classes/Structures:**
+  * Added: "Who You're Working With" — Fabio Tugonon (backend & database) and Lawrence Go (frontend & backend); the developer running the session is the user; Fabio owns schema, DB credentials and GitHub admin; Lawrence is new, so explain git steps and point to `onboarding/`.
+  * Added: reading order, "Current Status" (rebuild planning; architecture not chosen), `planning/` as the home for all plans and discussions, note that legacy business logic lives in DB triggers.
+  * Updated: execution rules (git, local runtime, DB) now hand commands to "the developer" instead of Fabio by name; `gh` check is per-machine; local DB vs. schema-change rule.
+
+### 2. Files: `.claude/TEAM.md`, `.claude/TEAM_RESPONSIBILITIES.md` (new)
+* **Changes to Functions/Classes/Structures:**
+  * Added: roster and focus areas (equal owners, focus areas not boundaries), branch prefixes `fabio/*` and `lawrence/*`, review rule (the other developer approves every PR; DB structure changes go to Fabio), architecture decisions agreed by both in `planning/`.
+
+### 3. File: `.claude/PROJECT_CONTEXT.md` (new)
+* **Changes to Functions/Classes/Structures:**
+  * Added: what MAISYS/MUSIKArch is, legacy stack, the five roles and their areas, the Section → Genre → Box → Song → Copy data model, copy slots, dispensing, copy requests, saved scores, audit log, the trigger-enforced business rules, reporting views, and known legacy issues not to carry over.
+
+### 4. Files: `.claude/onboarding/README.md`, `GIT_BASICS.md`, `CLAUDE_CODE_BASICS.md` (new)
+* **Changes to Functions/Classes/Structures:**
+  * Added: beginner onboarding for Lawrence (Windows, no prior Git) — concepts first, then commands. Setup checklist, running legacy on XAMPP, Git ideas and our `develop` loop, a practice PR, recovery table; how Claude Code works, how our `CLAUDE.md` shapes it, Windows install, permission prompts and modes, first-session prompts, do's and don'ts.
+
+### 5. File: `planning/README.md` (new)
+* **Changes to Functions/Classes/Structures:**
+  * Added: purpose of `planning/` and its layout (`plans/`, `discussions/`, `decisions/`), naming and status conventions, "Agreed" means both developers signed off via PR review.
+
+### 6. File: `.claude/GIT_WORKFLOW.md`
+* **Changes to Functions/Classes/Structures:**
+  * Updated: `lawrence/*` branch examples, link to onboarding, review rule (other developer approves; DB changes to Fabio), "One-time GitHub Setup" checklist for Fabio (collaborator, default branch, branch protection).
