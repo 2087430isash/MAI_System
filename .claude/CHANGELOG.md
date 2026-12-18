@@ -44,3 +44,13 @@ Format for each entry — newest entries at the bottom:
 ### 4. File: `.claude/CLAUDE.md`
 * **Changes to Functions/Classes/Structures:**
   * Updated: "Stack at a Glance" replaced by "Repository Layout" + "Legacy System" sections reflecting the new structure and the `/MAI_System/legacy/` URL prefix.
+
+## [2026-12-19] - Add `planning/` folder
+
+### 1. Folder: `planning/`
+* **Changes to Functions/Classes/Structures:**
+  * Added: empty folder for rebuild planning material (plans, notes, decisions), kept in git with `.gitkeep`.
+
+### 2. File: `.claude/CLAUDE.md`
+* **Changes to Functions/Classes/Structures:**
+  * Updated: "Repository Layout" lists `planning/` and asks Claude to read it before working on `frontend/` or `backend/`.

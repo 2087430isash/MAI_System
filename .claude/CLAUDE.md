@@ -12,6 +12,7 @@ Before doing anything:
 
 ## Repository Layout
 * **`frontend/`** and **`backend/`**: the new system. Empty for now (held by `.gitkeep`); stack not yet decided — ask Fabio before assuming one.
+* **`planning/`**: planning material for the rebuild (plans, notes, decisions). Empty for now (held by `.gitkeep`); read whatever is in it before starting work on `frontend/` or `backend/`.
 * **`legacy/`**: the original system, kept as the working sample/reference for the rebuild. Use it to understand existing behaviour, screens, and data rules; do not extend it with new features.
 
 ## Legacy System (`legacy/`)
