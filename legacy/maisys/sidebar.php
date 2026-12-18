@@ -1,7 +1,7 @@
 <?php
 $position = $_SESSION['position'] ?? '';
 $fullname = $_SESSION['fullname'] ?? 'User';
-$base = '/MAI_System/maisys';
+$base = '/MAI_System/legacy/maisys';
 $roleBase = $base . '/' . strtolower($position) . '/html';
 ?>
 <aside class="sidebar" id="sidebar">
@@ -37,6 +37,6 @@ $roleBase = $base . '/' . strtolower($position) . '/html';
   <div class="sidebar-user">
     <div class="avatar"><?= strtoupper(substr($fullname, 0, 1)) ?></div>
     <div class="user-meta"><strong><?= htmlspecialchars($fullname) ?></strong><small><?= htmlspecialchars($position) ?></small></div>
-    <a href="/MAI_System/auth/logout.php" title="Logout"><i class="fas fa-right-from-bracket"></i></a>
+    <a href="/MAI_System/legacy/auth/logout.php" title="Logout"><i class="fas fa-right-from-bracket"></i></a>
   </div>
 </aside>

@@ -3,11 +3,11 @@ session_start();
 
 if(isset($_SESSION['user_id'])){
  $targets=[
-  'Administrator'=>'/MAI_System/maisys/admin/html/dashboard.php',
-  'Moderator'=>'/MAI_System/maisys/admin/html/dashboard.php',
-  'Conductor'=>'/MAI_System/maisys/admin/html/dashboard.php',
-  'Member'=>'/MAI_System/maisys/member/html/dashboard.php',
-  'Custodian'=>'/MAI_System/maisys/custodian/html/dashboard.php'
+  'Administrator'=>'/MAI_System/legacy/maisys/admin/html/dashboard.php',
+  'Moderator'=>'/MAI_System/legacy/maisys/admin/html/dashboard.php',
+  'Conductor'=>'/MAI_System/legacy/maisys/admin/html/dashboard.php',
+  'Member'=>'/MAI_System/legacy/maisys/member/html/dashboard.php',
+  'Custodian'=>'/MAI_System/legacy/maisys/custodian/html/dashboard.php'
  ];
  if(isset($targets[$_SESSION['position']])){header("Location: ".$targets[$_SESSION['position']]);exit;}
 }
@@ -22,11 +22,11 @@ $logoutAuditFailed=isset($_GET['logout_audit'])&&$_GET['logout_audit']==='failed
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>CUGC MUSIKArch</title>
-  <link rel="icon" href="/MAI_System/assets/images/maisys-logo.png" type="image/x-icon">
+  <link rel="icon" href="/MAI_System/legacy/assets/images/maisys-logo.png" type="image/x-icon">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-  <link rel="stylesheet" href="/MAI_System/assets/stylesheets/sidebar.css">
-  <link rel="stylesheet" href="/MAI_System/assets/stylesheets/user_login.css?v=4">
+  <link rel="stylesheet" href="/MAI_System/legacy/assets/stylesheets/sidebar.css">
+  <link rel="stylesheet" href="/MAI_System/legacy/assets/stylesheets/user_login.css?v=4">
 </head>
 <body>
 <main class="landing-hero">
@@ -53,8 +53,8 @@ $logoutAuditFailed=isset($_GET['logout_audit'])&&$_GET['logout_audit']==='failed
 <?php include 'user_login.php'; ?>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-<script src="/MAI_System/maisys/toast.js"></script>
-<script src="/MAI_System/maisys/user_login.js?v=2"></script>
+<script src="/MAI_System/legacy/maisys/toast.js"></script>
+<script src="/MAI_System/legacy/maisys/user_login.js?v=2"></script>
 <script>
 <?php if($auto_open_modal):?>
 document.addEventListener('DOMContentLoaded',()=>{

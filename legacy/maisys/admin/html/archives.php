@@ -1,6 +1,6 @@
 <?php
 session_start();
-if(!isset($_SESSION['user_id'])||!in_array($_SESSION['position']??'', ['Administrator','Moderator','Conductor'], true)){$_SESSION['login_required']=true;header("Location:/MAI_System/maisys/index.php");exit;}
+if(!isset($_SESSION['user_id'])||!in_array($_SESSION['position']??'', ['Administrator','Moderator','Conductor'], true)){$_SESSION['login_required']=true;header("Location:/MAI_System/legacy/maisys/index.php");exit;}
 require_once '../../../config/db_con.php';
 $message='';
 $slotRules=[];
@@ -53,7 +53,7 @@ $boxes=$conn->query("SELECT b.*,g.genre_no,g.genre_name,s.section_code FROM tbl_
 $songs=$conn->query("SELECT sg.*,b.box_no,g.genre_no,g.genre_name,s.section_code FROM tbl_songs sg JOIN tbl_boxes b ON b.box_id=sg.box_id JOIN tbl_genres g ON g.genre_id=b.genre_id JOIN tbl_sections s ON s.section_id=g.section_id ORDER BY s.section_code,g.genre_no,b.box_no,sg.song_no");
 $copies=$conn->query("SELECT c.*,sg.title,sg.song_id,CONCAT(s.section_code,'-',LPAD(g.genre_no,2,'0'),'-',LPAD(b.box_no,2,'0'),'-',LPAD(sg.song_no,2,'0')) AS song_reference FROM tbl_copies c JOIN tbl_songs sg ON sg.song_id=c.song_id JOIN tbl_boxes b ON b.box_id=sg.box_id JOIN tbl_genres g ON g.genre_id=b.genre_id JOIN tbl_sections s ON s.section_id=g.section_id ORDER BY sg.title,c.copy_no");
 ?>
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Archive Catalog | MUSIKArch</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"><link rel="stylesheet" href="/MAI_System/assets/stylesheets/sidebar.css"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Archive Catalog | MUSIKArch</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"><link rel="stylesheet" href="/MAI_System/legacy/assets/stylesheets/sidebar.css"><style>
 .catalog-global-search .input-group-text{padding:0 13px;border:1px solid #8f2023;border-radius:10px 0 0 10px;background:#8f2023;color:#fff}
 .catalog-global-search .form-control{border-radius:0 10px 10px 0!important}
 .catalog-global-search:focus-within .input-group-text{border-color:#681416;background:#681416}
@@ -88,7 +88,7 @@ $copies=$conn->query("SELECT c.*,sg.title,sg.song_id,CONCAT(s.section_code,'-',L
 
 <?php include 'modal/archives_modals.php'; ?>
 <div class="modal fade" id="deleteCatalogModal"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h5>Confirm Delete</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><p class="mb-0">Delete the selected catalog records?</p></div><div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="button" class="btn btn-danger" id="confirmCatalogDelete">Delete</button></div></div></div></div>
-<script src="/MAI_System/maisys/sidebar.js"></script><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script><script src="/MAI_System/maisys/toast.js?v=1"></script>
+<script src="/MAI_System/legacy/maisys/sidebar.js"></script><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script><script src="/MAI_System/legacy/maisys/toast.js?v=1"></script>
 <script>
 <?php if($notification):?>showMaiToast(<?= json_encode($notification['message'],JSON_HEX_TAG|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_HEX_AMP) ?>,<?= json_encode($notification['type']) ?>);<?php endif;?>
 const copyModalElement=document.querySelector('#addCopy'),copyForm=document.querySelector('#copyForm'),songSearch=document.querySelector('#copySongSearch'),songResults=document.querySelector('#copySongResults'),songSelected=document.querySelector('#copySongSelected');
@@ -131,7 +131,7 @@ songSearch.addEventListener('input',()=>{
   songSearchController=new AbortController();const request=++songSearchSequence;
   songResults.replaceChildren();const loading=document.createElement('div');loading.className='list-group-item text-muted';loading.textContent='Searching…';songResults.appendChild(loading);songResults.classList.remove('d-none');
   try{
-   const response=await fetch(`/MAI_System/maisys/admin/html/search_songs.php?q=${encodeURIComponent(term)}`,{signal:songSearchController.signal});
+   const response=await fetch(`/MAI_System/legacy/maisys/admin/html/search_songs.php?q=${encodeURIComponent(term)}`,{signal:songSearchController.signal});
    const results=await response.json();if(!response.ok)throw new Error(results.error||'Song search failed.');
    if(request!==songSearchSequence)return;
    songResults.replaceChildren();
@@ -181,4 +181,4 @@ document.querySelectorAll('.catalog-form').forEach(form=>{
   new bootstrap.Modal(modal).show();
  });
 });
-</script><script src="/MAI_System/maisys/table-pagination.js?v=5"></script></body></html>
+</script><script src="/MAI_System/legacy/maisys/table-pagination.js?v=5"></script></body></html>

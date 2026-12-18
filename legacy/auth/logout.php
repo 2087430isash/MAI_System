@@ -23,6 +23,6 @@
 
     session_unset();
     session_destroy();
-    header('Location: /MAI_System/maisys/index.php' . ($auditFailed ? '?logout_audit=failed' : ''));
+    header('Location: /MAI_System/legacy/maisys/index.php' . ($auditFailed ? '?logout_audit=failed' : ''));
     exit;
 ?>

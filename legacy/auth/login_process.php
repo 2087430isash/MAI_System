@@ -49,11 +49,11 @@
 
     // Role-based redirect
     $redirects = [
-        'Administrator' => '/MAI_System/maisys/admin/html/dashboard.php',
-        'Moderator' => '/MAI_System/maisys/admin/html/dashboard.php',
-        'Conductor' => '/MAI_System/maisys/admin/html/dashboard.php',
-        'Member' => '/MAI_System/maisys/member/html/dashboard.php',
-        'Custodian' => '/MAI_System/maisys/custodian/html/dashboard.php'
+        'Administrator' => '/MAI_System/legacy/maisys/admin/html/dashboard.php',
+        'Moderator' => '/MAI_System/legacy/maisys/admin/html/dashboard.php',
+        'Conductor' => '/MAI_System/legacy/maisys/admin/html/dashboard.php',
+        'Member' => '/MAI_System/legacy/maisys/member/html/dashboard.php',
+        'Custodian' => '/MAI_System/legacy/maisys/custodian/html/dashboard.php'
     ];
     if (!isset($redirects[$user['position']])) {
         echo json_encode(['status' => 'error', 'message' => 'Unknown user role']);

@@ -10,10 +10,15 @@ Before doing anything:
 2. Read the other files inside `.claude/` (git workflow, changelog, and any other project context docs already present).
 3. Review `README.md`, `docs/`, and any design/prototype folders if present.
 
-## Stack at a Glance
+## Repository Layout
+* **`frontend/`** and **`backend/`**: the new system. Empty for now (held by `.gitkeep`); stack not yet decided — ask Fabio before assuming one.
+* **`legacy/`**: the original system, kept as the working sample/reference for the rebuild. Use it to understand existing behaviour, screens, and data rules; do not extend it with new features.
+
+## Legacy System (`legacy/`)
 * **Language/runtime:** plain PHP (no framework, no Composer), server-rendered pages with vanilla JS/CSS.
-* **Database:** MySQL/MariaDB via `mysqli`, connection in `config/db_con.php`. Schema in `db_maisys.sql`; portal-feature additions in `db_maisys_portal_features.sql`.
-* **Layout:** `auth/` (login/logout/passkey), `maisys/` (shared shell + role areas: `admin/`, `custodian/`, `member/`, `moderator/`), `assets/` (stylesheets, images).
+* **Database:** MySQL/MariaDB via `mysqli`, connection in `legacy/config/db_con.php`. Schema in `legacy/db_maisys.sql`; portal-feature additions in `legacy/db_maisys_portal_features.sql`.
+* **Layout:** `legacy/auth/` (login/logout/passkey), `legacy/maisys/` (shared shell + role areas: `admin/`, `custodian/`, `member/`, `moderator/`), `legacy/assets/` (stylesheets, images).
+* **Served at** `/MAI_System/legacy/...` — absolute URLs in the code (redirects, asset links, `$base` in `legacy/maisys/sidebar.php`) are hardcoded to that prefix. If the folder or the web-root mount moves, update them all together.
 
 ## Core Development Rules
 * Follow this codebase's existing conventions, naming, and architecture strictly — match what's there rather than introducing new patterns.

@@ -30,7 +30,7 @@
         const user_id = document.getElementById('user_id').value.trim();
         const passkeyVal = document.getElementById('passkey').value.trim();
 
-        fetch("/MAI_System/auth/login_process.php", {
+        fetch("/MAI_System/legacy/auth/login_process.php", {
             method: "POST",
             body: new URLSearchParams({
                 user_id: user_id,
@@ -85,7 +85,7 @@
 
         if(spinner) spinner.classList.remove("d-none");
 
-        fetch("/MAI_System/auth/change_passkey.php", {
+        fetch("/MAI_System/legacy/auth/change_passkey.php", {
             method: "POST",
             headers: { "Content-Type": "application/x-www-form-urlencoded" },
             body: `new_passkey=${encodeURIComponent(newPass)}&confirm_passkey=${encodeURIComponent(confirmPass)}`,
@@ -99,7 +99,7 @@
                 const changePassModal = bootstrap.Modal.getInstance(document.getElementById('changePasskeyModal'));
                 changePassModal.hide();
                 setTimeout(() => {
-                    window.location.assign(redirectAfterPasskey || "/MAI_System/maisys/index.php");
+                    window.location.assign(redirectAfterPasskey || "/MAI_System/legacy/maisys/index.php");
                 }, 500);
             } else {
                 showMaiToast(data.message, "error");
