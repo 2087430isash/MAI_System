@@ -38,6 +38,8 @@ Two core developers use Claude Code in this repository: **Fabio Tugonon** (backe
 * **`planning/`**: all plans and discussions for the rebuild (architecture options, decisions, meeting
   notes, task breakdowns). See [planning/README.md](../planning/README.md). A decision isn't settled
   until it's written down there.
+* **`documents/`**: data gathered to shape the rebuild (requirements, survey/interview notes, forms, sample
+  data). Features and the planned app are still tentative, so read what's here before proposing them.
 * **`legacy/`**: the original system, kept as the working sample/reference for the rebuild. Use it to
   understand existing behaviour, screens, and data rules; do not extend it with new features.
 * **`.claude/`**: these context files, plus [onboarding/](onboarding/) (Git and Claude Code basics for new developers).
@@ -59,6 +61,7 @@ Two core developers use Claude Code in this repository: **Fabio Tugonon** (backe
 * When a task needs a *sequence* of remote git commands (e.g. push, then delete a remote branch, then verify), give the developer one command at a time, in a plain code block (never inside an AskUserQuestion question body) — and confirm each one ran, and its result, via AskUserQuestion before treating it as done or moving to the next one.
 * Local-only git commands (`commit`, `merge`, `branch`, `checkout`, `log`, `diff`, `status`) are unaffected — run those directly.
 * **Every new feature gets a new branch**, cut from an up-to-date `develop` and named `<username>/<area>/<slug>` — unless the developer says otherwise for that task. Don't add a new feature onto an existing branch that's for something else, and never commit it straight to `develop` or `main`. If you're unsure whether the task is a new feature or a follow-up on the current branch, ask.
+* **Docs-only changes go straight to `develop`** — no branch, and no need for the other developer's OK. This applies to both developers. Docs means anything that isn't code: `.claude/` files, `planning/`, and `documents/`. Commit on an up-to-date `develop` (with the CHANGELOG entry) and hand the push to the developer. If a change mixes docs and code, it's code — use a feature branch. See [GIT_WORKFLOW.md](GIT_WORKFLOW.md)'s Docs-Only Changes.
 * **No pull requests.** Don't open one, suggest one, or use `gh pr`. Feature branches are pushed for the other developer to look at, then merged into `develop` locally with `--no-ff` and `develop` is pushed — see [GIT_WORKFLOW.md](GIT_WORKFLOW.md). Don't merge a branch into `develop` until the developer confirms the other developer said OK.
 * Do not add a `Co-Authored-By: Claude` (or any Claude attribution) trailer to commit messages.
 

@@ -1,20 +1,34 @@
 # MAISYS - Git Workflow
 
-We don't use pull requests. Feature branches are pushed so the other developer can look at them,
-then merged into `develop` **locally** and `develop` is pushed.
+We don't use pull requests. Feature branches (code) are pushed so the other developer can look at
+them, then merged into `develop` **locally** and `develop` is pushed. Docs-only changes skip the
+branch and go straight to `develop` (see Docs-Only Changes).
 
 ## Branches
 - `main`: Frozen until final, release-ready code. Never commit directly; it only moves on a release (see Release).
-- `develop`: Integration branch — the current, shared state of development. Never commit directly; it only receives merges of feature branches.
-- `<username>/<area>/<slug>`: Individual feature branches, branched off `develop`. `area` is the part of the system being touched. The prefix is the owner's, per [TEAM_RESPONSIBILITIES.md](TEAM_RESPONSIBILITIES.md). Examples:
+- `develop`: Integration branch — the current, shared state of development. It receives merges of feature branches, plus docs-only commits made directly on it. Never commit code directly.
+- `<username>/<area>/<slug>`: Individual feature branches for **new code**, branched off `develop`. `area` is the part of the system being touched. The prefix is the owner's, per [TEAM_RESPONSIBILITIES.md](TEAM_RESPONSIBILITIES.md). Examples:
   - `fabio/db/copy-requests-table`
   - `fabio/backend/auth-api`
-  - `fabio/docs/rebuild-plan`
   - `lawrence/frontend/custodian-dispense-screen`
   - `lawrence/backend/catalog-endpoints`
-  - `lawrence/docs/stack-discussion`
 
 New to Git? Read [onboarding/GIT_BASICS.md](onboarding/GIT_BASICS.md) first. It explains every step below.
+
+## Docs-Only Changes
+Docs are everything that isn't code: `.claude/` files, `planning/`, and `documents/`. Either developer
+commits them **directly on `develop`** and pushes. No branch, and no need to wait for the other
+developer's OK.
+```bash
+git checkout develop
+git pull origin develop
+# edit the docs, and add an entry to .claude/CHANGELOG.md
+git add <files> .claude/CHANGELOG.md
+git commit -m "docs: <what changed>"
+git push origin develop
+```
+- A commit that touches any code (anything in `frontend/`, `backend/`, `legacy/`, or the `.sql` schema files) is **not** docs-only. It goes on a feature branch.
+- The CHANGELOG entry is still required.
 
 ## Before Coding
 1. Update your local `develop`:

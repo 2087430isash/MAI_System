@@ -117,3 +117,30 @@ Format for each entry — newest entries at the bottom:
 ### 5. File: `planning/README.md`
 * **Changes to Functions/Classes/Structures:**
   * Updated: a decision is Agreed when both have said yes and the file carries `Agreed by: Fabio, Lawrence (YYYY-MM-DD)` (was: via PR review).
+
+## [2026-12-19] - Add `documents/` folder
+
+### 1. Folder: `documents/`
+* **Changes to Functions/Classes/Structures:**
+  * Added: folder for data gathered to shape the rebuild (requirements, survey/interview notes, forms, sample data), kept in git with `.gitkeep`. Features and the planned app are tentative until this data is in. (Committed in `65907cb`; this entry was added afterwards.)
+
+## [2026-12-19] - Docs-only changes go straight to `develop`
+
+### 1. File: `.claude/GIT_WORKFLOW.md`
+* **Changes to Functions/Classes/Structures:**
+  * Added: "Docs-Only Changes" section. Anything that isn't code (`.claude/`, `planning/`, `documents/`) is committed directly on `develop` and pushed by either developer, with no branch and no OK needed. The CHANGELOG entry is still required. A commit that touches code is not docs-only.
+  * Updated: `develop` takes feature-branch merges plus direct docs commits; feature branches are for new code. Removed the `fabio/docs/…` and `lawrence/docs/…` branch examples.
+
+### 2. File: `.claude/CLAUDE.md`
+* **Changes to Functions/Classes/Structures:**
+  * Added: Git rule "Docs-only changes go straight to `develop`" (both developers; mixed docs+code counts as code).
+  * Added: `documents/` to "Repository Layout".
+
+### 3. File: `.claude/TEAM_RESPONSIBILITIES.md`
+* **Changes to Functions/Classes/Structures:**
+  * Removed: `fabio/docs/*` and `lawrence/docs/*` from example branches.
+  * Added: docs-only exception to "Review and Merging Workflow"; an Agreed decision still needs both names on its `Agreed by:` line.
+
+### 4. Files: `.claude/onboarding/GIT_BASICS.md`, `.claude/onboarding/CLAUDE_CODE_BASICS.md`
+* **Changes to Functions/Classes/Structures:**
+  * Updated: section 4 (branches) explains the docs exception; the practice merge branch is renamed `lawrence/docs/hello` → `lawrence/practice/hello`, noting it uses a branch only for practice. Claude Code basics item 6 mentions that docs commits go straight to `develop`.

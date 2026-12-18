@@ -48,8 +48,10 @@ You'll see these behaviours every time, and they're on purpose:
 4. **It doesn't invent features.** For the rebuild, what exists is what's in `legacy/` plus what's
    agreed in `planning/`.
 5. **It explains Git steps to you** before asking you to run them (`CLAUDE.md` tells it you're new).
-6. **It starts a new branch for every new feature** (unless you tell it not to), and it won't merge
+6. **It starts a new branch for every new code feature** (unless you tell it not to), and it won't merge
    into `develop` until you confirm Fabio said OK. We don't use pull requests, so it won't open one.
+   Docs-only changes (`.claude/`, `planning/`, `documents/`) are the exception: it commits those
+   straight on `develop` and gives you the push command.
 
 ## 4. Install on Windows
 

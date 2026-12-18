@@ -57,12 +57,15 @@ lawrence/frontend/…  ●──●──●─────●   \           /  
 ```
 
 - **`main`**: the finished, release-ready version. Nobody works on it directly.
-- **`develop`**: where everyone's finished work comes together. Nobody commits to it directly either.
-  Work only arrives by **merging** a finished feature branch into it.
+- **`develop`**: where everyone's finished work comes together. Code never goes on it directly:
+  code only arrives by **merging** a finished feature branch into it.
 - **Your branch**, named `lawrence/<area>/<short-description>` (e.g. `lawrence/frontend/login-screen`):
-  where you actually work. **Every new feature gets its own new branch**, created from `develop`.
+  where you actually work on code. **Every new feature gets its own new branch**, created from `develop`.
   When you're done, push the branch, Fabio looks at it, and once he says OK you merge it into
   `develop` yourself and push. Then the branch is deleted.
+- **Docs are the exception.** A change that only touches documentation (`.claude/`, `planning/`,
+  `documents/`) needs no branch and no OK. Commit it right on `develop` (after `git pull origin develop`)
+  and `git push origin develop`. Fabio does the same.
 
 We **don't use pull requests** (GitHub's "please merge this" button). The look-then-merge step above
 does the same job, so you won't need GitHub's PR screens.
@@ -219,19 +222,21 @@ ways to learn.
 
 ## 9. Your first merge (practice)
 
-Do this once to practise the whole loop on something harmless:
+Do this once to practise the whole branch loop on something harmless. A planning note is docs, so
+normally it would go straight to `develop` (see section 4). Here we use a branch anyway, **for
+practice only**, so you learn the loop you'll use for code:
 
 1. `git checkout develop` then `git pull origin develop`
-2. `git checkout -b lawrence/docs/hello`
+2. `git checkout -b lawrence/practice/hello`
 3. Create `planning/discussions/2026-12-xx-lawrence-hello.md` (put in today's date) and write a few
    lines: what you've read so far and any questions.
 4. `git status`, then `git add planning/discussions/2026-12-xx-lawrence-hello.md`
 5. `git commit -m "docs: add Lawrence's first planning note"`
-6. `git push -u origin lawrence/docs/hello`
-7. Tell Fabio the branch `lawrence/docs/hello` is pushed, and wait for his OK.
+6. `git push -u origin lawrence/practice/hello`
+7. Tell Fabio the branch `lawrence/practice/hello` is pushed, and wait for his OK.
 8. Merge and push: `git checkout develop`, `git pull origin develop`,
-   `git merge --no-ff --no-edit lawrence/docs/hello`, `git push origin develop`.
-9. Clean up: `git branch -d lawrence/docs/hello` and `git push origin --delete lawrence/docs/hello`.
+   `git merge --no-ff --no-edit lawrence/practice/hello`, `git push origin develop`.
+9. Clean up: `git branch -d lawrence/practice/hello` and `git push origin --delete lawrence/practice/hello`.
 
 ## 10. When things go wrong
 
