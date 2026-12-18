@@ -144,3 +144,10 @@ Format for each entry — newest entries at the bottom:
 ### 4. Files: `.claude/onboarding/GIT_BASICS.md`, `.claude/onboarding/CLAUDE_CODE_BASICS.md`
 * **Changes to Functions/Classes/Structures:**
   * Updated: section 4 (branches) explains the docs exception; the practice merge branch is renamed `lawrence/docs/hello` → `lawrence/practice/hello`, noting it uses a branch only for practice. Claude Code basics item 6 mentions that docs commits go straight to `develop`.
+
+## [2026-12-19] - Draft architecture planning document
+
+### 1. File: `planning/plans/architecture-plan.md`
+* **Changes to Functions/Classes/Structures:**
+  * Added: first draft (Status: Draft) of the rebuild's architecture plan. No stack is chosen: the architecture will follow the CUGC glee club's requirements. Covers the legacy baseline, known constraints, requirement questions for the client (R1–R21) mapped to the decisions they feed, the process from requirements gathering to agreed decisions, the decisions to be made (D1–D7: hosting, database, backend, frontend, where business rules live, auth/roles, legacy data migration), illustrative architecture shapes, open questions for the team, and next steps.
+  * Added: `planning/plans/` folder (first file in it).
