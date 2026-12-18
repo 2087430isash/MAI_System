@@ -64,3 +64,56 @@ Format for each entry — newest entries at the bottom:
 ### 2. File: `.claude/CLAUDE.md`
 * **Changes to Functions/Classes/Structures:**
   * Updated: hand-built compare URL in "Git Command Execution" now targets `develop`.
+
+## [2026-12-19] - Team, project context, and onboarding for Lawrence
+
+### 1. File: `.claude/CLAUDE.md`
+* **Changes to Functions/Classes/Structures:**
+  * Added: "Who You're Working With" — Fabio Tugonon (backend & database) and Lawrence Go (frontend & backend); the developer running the session is the user; Fabio owns schema, DB credentials and GitHub admin; Lawrence is new, so explain git steps and point to `onboarding/`.
+  * Added: reading order, "Current Status" (rebuild planning; architecture not chosen), `planning/` as the home for all plans and discussions, note that legacy business logic lives in DB triggers.
+  * Updated: execution rules (git, local runtime, DB) now hand commands to "the developer" instead of Fabio by name; `gh` check is per-machine; local DB vs. schema-change rule.
+
+### 2. Files: `.claude/TEAM.md`, `.claude/TEAM_RESPONSIBILITIES.md` (new)
+* **Changes to Functions/Classes/Structures:**
+  * Added: roster and focus areas (equal owners, focus areas not boundaries), branch prefixes `fabio/*` and `lawrence/*`, review rule (the other developer approves every PR; DB structure changes go to Fabio), architecture decisions agreed by both in `planning/`.
+
+### 3. File: `.claude/PROJECT_CONTEXT.md` (new)
+* **Changes to Functions/Classes/Structures:**
+  * Added: what MAISYS/MUSIKArch is, legacy stack, the five roles and their areas, the Section → Genre → Box → Song → Copy data model, copy slots, dispensing, copy requests, saved scores, audit log, the trigger-enforced business rules, reporting views, and known legacy issues not to carry over.
+
+### 4. Files: `.claude/onboarding/README.md`, `GIT_BASICS.md`, `CLAUDE_CODE_BASICS.md` (new)
+* **Changes to Functions/Classes/Structures:**
+  * Added: beginner onboarding for Lawrence (Windows, no prior Git) — concepts first, then commands. Setup checklist, running legacy on XAMPP, Git ideas and our `develop` loop, a practice PR, recovery table; how Claude Code works, how our `CLAUDE.md` shapes it, Windows install, permission prompts and modes, first-session prompts, do's and don'ts.
+
+### 5. File: `planning/README.md` (new)
+* **Changes to Functions/Classes/Structures:**
+  * Added: purpose of `planning/` and its layout (`plans/`, `discussions/`, `decisions/`), naming and status conventions, "Agreed" means both developers signed off via PR review.
+
+### 6. File: `.claude/GIT_WORKFLOW.md`
+* **Changes to Functions/Classes/Structures:**
+  * Updated: `lawrence/*` branch examples, link to onboarding, review rule (other developer approves; DB changes to Fabio), "One-time GitHub Setup" checklist for Fabio (collaborator, default branch, branch protection).
+
+## [2026-12-19] - Remove pull requests from the workflow; new branch per feature
+
+### 1. File: `.claude/GIT_WORKFLOW.md`
+* **Changes to Functions/Classes/Structures:**
+  * Removed: "Pull Request" section, PR template, "Code Review & Merge", PR-based release, and "require one approving review" branch protection.
+  * Added: "Share the Branch for a Look" (push the branch; the other developer reads it on GitHub's compare view or with `git diff`, without creating a PR; merge only after their OK), "Merge into `develop`" (`git merge --no-ff` locally, then `git push origin develop`), "Clean Up" (delete branch locally and on GitHub), local `develop` → `main` release. Branch protection is now optional and limited to blocking force pushes and deletion.
+
+### 2. File: `.claude/CLAUDE.md`
+* **Changes to Functions/Classes/Structures:**
+  * Added: every new feature gets a new branch off up-to-date `develop` unless the developer says otherwise; ask if unsure whether a task is a new feature.
+  * Added: no pull requests — don't open/suggest one or use `gh pr`; don't merge into `develop` until the developer confirms the other developer's OK.
+  * Removed: compare-URL PR rule; "PR descriptions" from the no-co-author rule; "PRs" from the reading list.
+
+### 3. File: `.claude/TEAM_RESPONSIBILITIES.md`
+* **Changes to Functions/Classes/Structures:**
+  * Updated: "Review and Merging Workflow" — no PRs; the other developer looks at the pushed branch and says OK; the author merges locally and pushes `develop`; schema changes need Fabio's OK.
+
+### 4. Files: `.claude/onboarding/GIT_BASICS.md`, `README.md`, `CLAUDE_CODE_BASICS.md`
+* **Changes to Functions/Classes/Structures:**
+  * Updated: PR glossary entry replaced with "Diff"; branch section and daily routine steps f–h now "ask Fabio to look → merge with `--no-ff --no-edit` and push → delete branch locally and on GitHub"; "Reviewing Fabio's pull requests" became "Looking at Fabio's branches"; practice PR became a practice merge; added "one feature, one new branch"; `git merge --abort` in the recovery table; merge/delete commands in the cheat sheet. README and Claude Code guide wording updated to match.
+
+### 5. File: `planning/README.md`
+* **Changes to Functions/Classes/Structures:**
+  * Updated: a decision is Agreed when both have said yes and the file carries `Agreed by: Fabio, Lawrence (YYYY-MM-DD)` (was: via PR review).

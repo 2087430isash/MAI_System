@@ -1,13 +1,20 @@
 # MAISYS - Git Workflow
 
+We don't use pull requests. Feature branches are pushed so the other developer can look at them,
+then merged into `develop` **locally** and `develop` is pushed.
+
 ## Branches
-- `main`: Frozen until final, release-ready code. Protected — never commit directly, and only merged into on a release (see Release).
-- `develop`: Integration branch. All feature branches merge here first via PR. Represents the current, shared state of development. Also protected — never commit directly.
-- `<username>/<area>/<slug>`: Individual feature branches, branched off `develop`. `area` is the part of the system being touched. Examples:
+- `main`: Frozen until final, release-ready code. Never commit directly; it only moves on a release (see Release).
+- `develop`: Integration branch — the current, shared state of development. Never commit directly; it only receives merges of feature branches.
+- `<username>/<area>/<slug>`: Individual feature branches, branched off `develop`. `area` is the part of the system being touched. The prefix is the owner's, per [TEAM_RESPONSIBILITIES.md](TEAM_RESPONSIBILITIES.md). Examples:
   - `fabio/db/copy-requests-table`
   - `fabio/backend/auth-api`
-  - `fabio/frontend/custodian-dispense-screen`
   - `fabio/docs/rebuild-plan`
+  - `lawrence/frontend/custodian-dispense-screen`
+  - `lawrence/backend/catalog-endpoints`
+  - `lawrence/docs/stack-discussion`
+
+New to Git? Read [onboarding/GIT_BASICS.md](onboarding/GIT_BASICS.md) first. It explains every step below.
 
 ## Before Coding
 1. Update your local `develop`:
@@ -39,34 +46,52 @@
 - [ ] No unnecessary/generated files committed
 - [ ] `.claude/CHANGELOG.md` updated for this change
 
-## Pull Request
-Push your branch and open a PR into `develop`. `gh`/`glab` aren't installed, so build the compare URL by hand:
+## Share the Branch for a Look
+1. Push your branch:
+   ```bash
+   git push -u origin <username>/<area>/<slug>
+   ```
+2. Tell the other developer it's ready. They can see the changes either way — **neither creates a PR**:
+   - **In the browser:** `https://github.com/2087430isash/MAI_System/compare/develop...<username>/<area>/<slug>` shows the diff. Just read it; don't click "Create pull request".
+   - **In the terminal:**
+     ```bash
+     git fetch origin
+     git diff develop...origin/<username>/<area>/<slug>
+     ```
+3. Fix anything they raise on the same branch, commit, and `git push` again.
+4. Merge only once they say **OK**.
+- Any database structure change must also be OK'd by Fabio (see [TEAM_RESPONSIBILITIES.md](TEAM_RESPONSIBILITIES.md)).
 
+## Merge into `develop`
+The branch's author merges it, after the OK:
+```bash
+git checkout develop
+git pull origin develop
+git merge --no-ff <username>/<area>/<slug>
+git push origin develop
 ```
-https://github.com/2087430isash/MAI_System/compare/develop...<username>/<area>/<slug>
+- `--no-ff` keeps a merge commit, so each feature branch stays visible in history.
+- If the merge stops on a conflict, resolve it, `git add` the files, `git commit`, then push.
+
+## Clean Up
+Delete the feature branch locally and on GitHub:
+```bash
+git branch -d <username>/<area>/<slug>
+git push origin --delete <username>/<area>/<slug>
 ```
 
-PR template:
-```
-Title: <short description>
-
-Completed:
-- ...
-
-Tested:
-- ...
-
-Known issues:
-- ...
-```
-
-## Code Review & Merge
-- At least one reviewer approves before merging into `develop`.
-- Merge with a merge commit (`--no-ff`) so each feature branch stays visible in history.
-- Delete the feature branch (locally and on the remote) after merge.
+## One-time GitHub Setup (Fabio)
+These are GitHub settings, not git commands:
+- Add Lawrence as a collaborator (Settings → Collaborators).
+- Set the default branch to `develop` (Settings → Branches).
+- Optional safety net for `main` and `develop` (Settings → Branches → branch protection): **block force pushes and branch deletion**. Don't require pull requests or reviews — direct pushes of merges are how we work.
 
 ## Release
-- `main` only moves when the team agrees `develop` is release-ready — not on every merge. Release by opening a PR from `develop` into `main`:
-  ```
-  https://github.com/2087430isash/MAI_System/compare/main...develop
-  ```
+`main` only moves when both developers agree `develop` is release-ready — not on every merge:
+```bash
+git checkout main
+git pull origin main
+git merge --no-ff develop
+git push origin main
+git checkout develop
+```
