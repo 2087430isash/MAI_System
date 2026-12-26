@@ -213,3 +213,9 @@ Format for each entry — newest entries at the bottom:
 ### 6. File: `.gitignore`
 * **Changes to Functions/Classes/Structures:**
   * Updated: ignores `frontend/node_modules/`, `frontend/dist/` and `frontend/dev-dist/`.
+
+## [2026-12-27] - Frontend prototype: lock dependency versions
+
+### 1. File: `frontend/package-lock.json`
+* **Changes to Functions/Classes/Structures:**
+  * Added: the lockfile from the first `npm install`, so builds and the Cloudflare Pages deploy for the client review use the exact package versions that were tested.
