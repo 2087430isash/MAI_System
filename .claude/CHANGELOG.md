@@ -151,3 +151,18 @@ Format for each entry — newest entries at the bottom:
 * **Changes to Functions/Classes/Structures:**
   * Added: first draft (Status: Draft) of the rebuild's architecture plan. No stack is chosen: the architecture will follow the CUGC glee club's requirements. Covers the legacy baseline, known constraints, requirement questions for the client (R1–R21) mapped to the decisions they feed, the process from requirements gathering to agreed decisions, the decisions to be made (D1–D7: hosting, database, backend, frontend, where business rules live, auth/roles, legacy data migration), illustrative architecture shapes, open questions for the team, and next steps.
   * Added: `planning/plans/` folder (first file in it).
+
+## [2026-12-27] - Client interview summary, Music Archives Tags design, `.gitignore`
+
+### 1. File: `planning/discussions/2026-12-27-client-interview-system-summary.md`
+* **Changes to Functions/Classes/Structures:**
+  * Added: draft summary (Status: Draft, for the Glee Club to confirm) of the system as understood from the client interview, the *A- CUGC Music Archives Master List* and the *Music Archives Tags* design: what the system is, the accounts (Conductor, Assistant Conductor, Custodian; members don't log in), and the workflows and data it covers.
+  * Added: `planning/discussions/` folder (first file in it).
+
+### 2. Files: `documents/MUSIC ARCHIVES TAGS.docx`, `documents/MUSIC ARCHIVES TAGS.pdf`
+* **Changes to Functions/Classes/Structures:**
+  * Added: the client's Music Archives Tags design (Word original and PDF), used as a source for the summary above.
+
+### 3. File: `.gitignore`
+* **Changes to Functions/Classes/Structures:**
+  * Added: keeps client files with sensitive or licensed content local and out of git: `documents/bayan umawit.pdf` and `documents/A- CUGC Music Archives Master List.*`.
