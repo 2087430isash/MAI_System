@@ -1,0 +1,65 @@
+/*
+ * Design tokens for the MAISYS prototype.
+ * Values come from the Figma mockup (documents/text.txt, the "MAISYS Color" variables) and
+ * match the legacy stylesheets (legacy/assets/stylesheets/sidebar.css, dashboard.css, user_login.css).
+ */
+:root {
+  /* Brand */
+  --red: #8f2023;
+  --red-dark: #681416;
+  --burgundy: #7b171a;
+  --burgundy-deep: #551012;
+  --gold: #c89a4b;
+  --gold-bar: #d0a353;
+  --gold-light: #f2dfb6;
+  --on-gold: #671719;
+
+  /* Text */
+  --ink: #2c1b1b;
+  --ink-soft: #806e6e;
+  --label: #9a8585;
+  --tab-text: #857373;
+  --action-icon: #7e2022;
+  --stat-icon: #92282a;
+
+  /* Surfaces and lines */
+  --paper: #faf7f5;
+  --white: #ffffff;
+  --line: #ede4e2;
+  --row-line: #f0e9e8;
+  --field-border: #e4d8d6;
+  --field-bg: #fdfcfa;
+  --tint: #f4eaea;
+  --tint-soft: #f8eeee;
+  --activity-bg: #f8f1e6;
+  --activity-fg: #b78a43;
+
+  /* Sidebar */
+  --sidebar-text: #eadada;
+  --sidebar-muted: #dcc2c2;
+  --sidebar-width: 256px;
+
+  /* Status (legacy used Bootstrap's text-bg-* badges) */
+  --success: #198754;
+  --secondary: #6c757d;
+  --warning: #ffc107;
+  --warning-ink: #3d2b00;
+  --danger: #dc3545;
+
+  /* Gradients */
+  --grad-sidebar: linear-gradient(180deg, #7e1b1e 0%, #551012 100%);
+  --grad-gold: linear-gradient(135deg, #d9b86f, #c09247);
+  --grad-gold-mark: linear-gradient(135deg, #dfbd76, #bd8c3d);
+  --grad-stat-icon: linear-gradient(135deg, #f7eeee, #ead6d5);
+
+  /* Shadows (Figma effect styles) */
+  --shadow-card: 0 14px 40px rgba(100, 26, 28, 0.08);
+  --shadow-stat: 0 10px 34px rgba(100, 26, 28, 0.055);
+  --shadow-modal: 0 28px 90px rgba(77, 13, 16, 0.22);
+  --shadow-gold-button: 0 8px 18px rgba(196, 151, 73, 0.16);
+  --shadow-sidebar: 8px 0 30px rgba(90, 20, 22, 0.12);
+
+  /* Typography */
+  --font-display: "DM Serif Display", Georgia, serif;
+  --font-body: "Manrope", "Segoe UI", sans-serif;
+}

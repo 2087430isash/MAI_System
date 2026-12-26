@@ -180,3 +180,36 @@ Format for each entry — newest entries at the bottom:
 ### 3. File: `planning/discussions/2026-12-27-client-interview-system-summary.md`
 * **Changes to Functions/Classes/Structures:**
   * Updated: section 11 (Using the System) — the system is built as a Progressive Web App (PWA), installable on a laptop.
+
+## [2026-12-27] - Frontend prototype: 9 mockup screens in React + Vite, installable as a PWA
+
+> Prototype only: sample data, no backend, no real sign-in. Using React + Vite here does not settle decision D4 (frontend approach); that needs a file in `planning/decisions/` agreed by Fabio and Lawrence.
+
+### 1. Files: `frontend/package.json`, `frontend/vite.config.js`, `frontend/index.html`, `frontend/README.md`
+* **Changes to Functions/Classes/Structures:**
+  * Added: Vite + React project (`react`, `react-dom`, `react-router-dom`; dev: `vite`, `@vitejs/plugin-react`, `vite-plugin-pwa`) with `dev`, `build` and `preview` scripts.
+  * Added: **`VitePWA()`** config — web app manifest (name *MUSIKArch — CUGC Music Archive*, theme `#7b171a`, standalone), auto-updating service worker, SPA navigation fallback, Google Fonts runtime caching, service worker enabled in dev.
+  * Added: README explaining that this is a prototype, the routes, the folder layout and how to run it.
+
+### 2. Files: `frontend/public/favicon.svg`, `frontend/public/icons/*.png`
+* **Changes to Functions/Classes/Structures:**
+  * Added: favicon and PWA icons (192, 512, maskable 512, Apple touch 180) based on the sidebar brand mark (gold mark, burgundy music note). The Glee Club crest is not used yet.
+
+### 3. Files: `frontend/src/styles/tokens.css`, `frontend/src/styles/app.css`
+* **Changes to Functions/Classes/Structures:**
+  * Added: design tokens from the Figma "MAISYS Color" variables and effect styles (`documents/text.txt`).
+  * Added: component classes named after the legacy stylesheets (`.sidebar`, `.sidebar-nav a.active`, `.main-content`, `.page-head`, `.card-panel`, `.panel-title`, `.stat-grid`/`.stat-card`, `.quick-grid`, `.activity-item`, `.quick-actions`, `.crud-toolbar`/`.icon-action`, `.btn-gold`, `.table`, `.table-pagination`, login `.login-modal`/`.modal-visual`/`.modal-form`), plus new ones for the catalog tree, tag preview (`.archive-tag`, `.score-page`) and key/value rows. Legacy breakpoints (1100, 992, 820, 640px), including the slide-in sidebar.
+
+### 4. Files: `frontend/src/main.jsx`, `frontend/src/App.jsx`, `frontend/src/components/*.jsx`
+* **Changes to Functions/Classes/Structures:**
+  * Added **`App()`**: routes `/login`, then `/dashboard`, `/catalog`, `/members`, `/print`, `/lost`, `/reports`, `/logs`, `/accounts` inside **`AppLayout()`** (sidebar + content, mobile menu).
+  * Added **`Sidebar()`** (`NAV_ITEMS`), **`Icon()`** (the 34 mockup icons), and `ui.jsx`: **`Button`**, **`IconAction`**, **`Badge`**, **`StatCard`**/**`StatGrid`**, **`Card`**, **`PageHead`**, **`Tabs`**, **`Field`**, **`ActivityItem`**, **`QuickAction`**, **`KeyValue`**, **`DataTable`**.
+
+### 5. Files: `frontend/src/pages/*.jsx`, `frontend/src/data/sample.js`
+* **Changes to Functions/Classes/Structures:**
+  * Added: one page per mockup screen — **`Login`**, **`Dashboard`**, **`MusicCatalog`** (section tabs, genre/box tree, songs table), **`MemberList`** (voice filters, approve), **`PrintRelease`** (approve/reject, tag position Left/Centre/Right with saved position, copy preview with **`ArchiveTag`**), **`LostPenalties`** (Paid/Returned actions, ₱20 per page, receipt panel, Damaged tab), **`Reports`** (four summaries, PDF export via print), **`Logs`** (search and type filters), **`Accounts`** (create custodian account).
+  * Added: sample data from the mockup (song titles and codes from Section A of the Master List; member names, page counts, totals and dates are made up).
+
+### 6. File: `.gitignore`
+* **Changes to Functions/Classes/Structures:**
+  * Updated: ignores `frontend/node_modules/`, `frontend/dist/` and `frontend/dev-dist/`.

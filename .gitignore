@@ -1,3 +1,8 @@
 # Client files with sensitive or licensed content — keep them local, never commit.
 documents/bayan umawit.pdf
 documents/A- CUGC Music Archives Master List.*
+
+# Frontend build output and dependencies
+frontend/node_modules/
+frontend/dist/
+frontend/dev-dist/
