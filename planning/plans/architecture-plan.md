@@ -180,6 +180,7 @@ learning curve for both of us, how well business rules and audit logging carry o
 
 - [ ] Fabio and Lawrence review this draft and answer section 8.
 - [ ] Turn section 4 into an interview guide (and a member survey if wanted).
-- [ ] Meet the glee club; save notes and sample data in `documents/`.
-- [ ] Write `requirements.md` and confirm it with the client.
-- [ ] Draft `architecture-options.md`.
+- [x] Meet the glee club; save notes and sample data in `documents/`. *(2026-12-27: see
+  [the interview summary](../discussions/2026-12-27-client-interview-system-summary.md).)*
+- [ ] Write `requirements.md` and confirm it with the client. *(Drafted 2026-12-27: [requirements.md](requirements.md); not yet confirmed.)*
+- [ ] Draft `architecture-options.md`. *(Drafted 2026-12-27 as [architecture-proposal.md](architecture-proposal.md): options and a recommendation for D1–D7; plan only.)*

@@ -180,3 +180,17 @@ Format for each entry — newest entries at the bottom:
 ### 3. File: `planning/discussions/2026-12-27-client-interview-system-summary.md`
 * **Changes to Functions/Classes/Structures:**
   * Updated: section 11 (Using the System) — the system is built as a Progressive Web App (PWA), installable on a laptop.
+
+## [2026-12-27] - Requirements list and architecture proposal (plan only)
+
+### 1. File: `planning/plans/requirements.md`
+* **Changes to Functions/Classes/Structures:**
+  * Added: phase 2 of the architecture plan (Status: Draft, plan only, not yet confirmed with the Glee Club). Functional requirements F1–F53 (accounts, catalog, members and copy numbers, printing, lost/damaged copies, records) and non-functional N1–N12 (PWA, internet access, hosting preference, maintenance, backups, retention, secrets), each with a Must/Should/Could priority, from the client interview summary and the Master List.
+
+### 2. File: `planning/plans/architecture-proposal.md`
+* **Changes to Functions/Classes/Structures:**
+  * Added: phase 3 (Status: Draft, plan only; nothing decided). Options and a recommendation for D1–D7: Cloudflare Worker frontend + `/api` proxy through a Cloudflare Tunnel to the university server; PostgreSQL with scanned PDFs as files on disk (path, page count, SHA-256 in the database); Node.js + TypeScript (Fastify) backend compared with PHP/Laravel and Python, Laravel as fallback; React + Vite PWA, online-only data; business rules in backend code with database constraints; email + password auth with sessions and roles; no migration. Includes a system diagram, first data model draft (needs Fabio's OK), API outline, PDF pipeline, backups, repository layout, risks and next steps.
+
+### 3. File: `planning/plans/architecture-plan.md`
+* **Changes to Functions/Classes/Structures:**
+  * Updated: section 9 (Next Steps) — interview done; `requirements.md` and the proposal drafted, with links.
