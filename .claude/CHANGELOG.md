@@ -166,3 +166,17 @@ Format for each entry — newest entries at the bottom:
 ### 3. File: `.gitignore`
 * **Changes to Functions/Classes/Structures:**
   * Added: keeps client files with sensitive or licensed content local and out of git: `documents/bayan umawit.pdf` and `documents/A- CUGC Music Archives Master List.*`.
+
+## [2026-12-27] - Figma mockup of the new system (exports), PWA requirement
+
+### 1. Folder: `documents/mockup/`
+* **Changes to Functions/Classes/Structures:**
+  * Added: PNG exports of the 9 screens from the Figma file *MAISYS – New System Mockup* (Login, Dashboard, Music Catalog, Member List, Print & Release, Lost & Penalties, Reports & Summaries, Logs, Accounts). Built in the legacy visual style; names, page counts and totals are sample data, and the logo is a placeholder.
+
+### 2. File: `documents/text.txt`
+* **Changes to Functions/Classes/Structures:**
+  * Added: Figma "Copy as CSS" export of the same 9 screens (sizes, colours, typography, text), used as the reference for the frontend prototype.
+
+### 3. File: `planning/discussions/2026-12-27-client-interview-system-summary.md`
+* **Changes to Functions/Classes/Structures:**
+  * Updated: section 11 (Using the System) — the system is built as a Progressive Web App (PWA), installable on a laptop.

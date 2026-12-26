@@ -193,6 +193,7 @@ reference**, and from now on the system keeps its own list.
 ## 11. Using the System
 
 - A **web application**, used on **laptops**.
+- Built as a **Progressive Web App (PWA)**, so it can be installed on a laptop and opened like an app.
 - Used **at school**, and can be opened **at home** to prepare.
 - Internet at school is reliable.
 
