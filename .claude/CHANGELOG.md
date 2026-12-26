@@ -219,3 +219,9 @@ Format for each entry — newest entries at the bottom:
 ### 1. File: `frontend/package-lock.json`
 * **Changes to Functions/Classes/Structures:**
   * Added: the lockfile from the first `npm install`, so builds and the Cloudflare Pages deploy for the client review use the exact package versions that were tested.
+
+## [2026-12-27] - Ignore Wrangler's local folder
+
+### 1. File: `.gitignore`
+* **Changes to Functions/Classes/Structures:**
+  * Updated: ignores `frontend/.wrangler/`, the local cache Wrangler creates when deploying the prototype to Cloudflare Pages.

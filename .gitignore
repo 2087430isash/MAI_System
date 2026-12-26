@@ -6,3 +6,4 @@ documents/A- CUGC Music Archives Master List.*
 frontend/node_modules/
 frontend/dist/
 frontend/dev-dist/
+frontend/.wrangler/
